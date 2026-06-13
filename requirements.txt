@@ -1,0 +1,13 @@
+# Core app dependencies. Tested for a no-cost local run.
+pandas==2.2.2
+numpy==1.26.4
+faker==25.8.0
+duckdb==1.0.0
+streamlit==1.36.0
+plotly==5.22.0
+great_expectations==0.18.21
+pyyaml==6.0.2
+
+# dbt local warehouse adapter. DuckDB is used as a free local Snowflake substitute.
+dbt-core==1.8.4
+dbt-duckdb==1.8.2

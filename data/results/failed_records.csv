@@ -1,0 +1,36 @@
+run_date,table,domain,rule_id,rule_name,severity,issue_type,assigned_steward,sla_hours,primary_key,column_name,failed_value,failure_reason,status
+2026-06-13,patients,patient,P002,Patient ID must be unique,Critical,Patient,Patient Master Data Steward,24,P00002,patient_id,P00002,Duplicate patient identifier,Open
+2026-06-13,patients,patient,P002,Patient ID must be unique,Critical,Patient,Patient Master Data Steward,24,P00002,patient_id,P00002,Duplicate patient identifier,Open
+2026-06-13,patients,patient,P004,Last name must be populated,High,Patient,Patient Master Data Steward,48,P00021,last_name,,Last name is blank,Open
+2026-06-13,patients,patient,P006,Date of birth cannot be in the future,Critical,Patient,Patient Master Data Steward,24,P00006,dob,2030-01-01,DOB is future dated,Open
+2026-06-13,patients,patient,P007,Gender must be M or F,Medium,Patient,Patient Master Data Steward,72,P00009,gender,X,Gender outside approved values,Open
+2026-06-13,patients,patient,P008,Email must follow email format,Medium,Patient,Patient Master Data Steward,72,P00011,email,not-an-email,Invalid email pattern,Open
+2026-06-13,patients,patient,P009,Phone must contain 10 digits,Medium,Patient,Patient Master Data Steward,72,P00016,phone,12345,Invalid phone pattern,Open
+2026-06-13,patients,patient,P010,ZIP code must contain 5 digits,Medium,Patient,Patient Master Data Steward,72,P00013,zip_code,ABCDE,Invalid ZIP code,Open
+2026-06-13,providers,provider,PR004,NPI must be 10 digits,Critical,Provider,Provider Data Steward,24,PR0004,npi,12345,Invalid NPI length or format,Open
+2026-06-13,providers,provider,PR005,NPI must be unique,Critical,Provider,Provider Data Steward,24,PR0006,npi,1091969690,Duplicate NPI,Open
+2026-06-13,providers,provider,PR005,NPI must be unique,Critical,Provider,Provider Data Steward,24,PR0007,npi,1091969690,Duplicate NPI,Open
+2026-06-13,providers,provider,PR006,Provider name must be populated,High,Provider,Provider Data Steward,48,PR0015,provider_name,,Provider name is blank,Open
+2026-06-13,providers,provider,PR007,Specialty must be approved,Medium,Provider,Provider Data Steward,72,PR0010,specialty,Astrology,Unapproved provider specialty,Open
+2026-06-13,providers,provider,PR008,Provider active flag must be Y or N,Medium,Provider,Provider Data Steward,72,PR0013,active_flag,Maybe,Invalid active flag,Open
+2026-06-13,eligibility,eligibility,E003,Eligibility patient must exist,Critical,Eligibility,Eligibility Operations Steward,24,E00005,patient_id,P99999,Eligibility patient does not exist in patient master,Open
+2026-06-13,eligibility,eligibility,E004,Payer ID must be populated,High,Eligibility,Eligibility Operations Steward,48,E00012,payer_id,,Payer ID is blank,Open
+2026-06-13,eligibility,eligibility,E008,Coverage end must be after coverage start,Critical,Eligibility,Eligibility Operations Steward,24,E00008,coverage_end,2023-01-01,Coverage end before coverage start,Open
+2026-06-13,eligibility,eligibility,E009,Member status must be valid,Medium,Eligibility,Eligibility Operations Steward,72,E00018,member_status,UNKNOWN,Invalid member status,Open
+2026-06-13,claims,claims,C002,Claim ID must be unique,Critical,Claims,Claims Data Steward,24,C000001,claim_id,C000001,Duplicate claim ID,Open
+2026-06-13,claims,claims,C002,Claim ID must be unique,Critical,Claims,Claims Data Steward,24,C000001,claim_id,C000001,Duplicate claim ID,Open
+2026-06-13,claims,referential,C003,Claim patient must exist,Critical,Referential,Data Governance Analyst,24,C000006,patient_id,P88888,Claim references a missing patient,Open
+2026-06-13,claims,referential,C003,Claim patient must exist,Critical,Referential,Data Governance Analyst,24,C000050,patient_id,P99999,Claim references a missing patient,Open
+2026-06-13,claims,referential,C004,Claim provider must exist,Critical,Referential,Data Governance Analyst,24,C000010,provider_id,PR9999,Claim references a missing provider,Open
+2026-06-13,claims,claims,C007,Paid date cannot be before service date,Critical,Claims,Claims Data Steward,24,C000034,paid_date,2022-01-01,Paid date occurs before service date,Open
+2026-06-13,claims,clinical_coding,C009,Diagnosis code must be valid ICD-10 reference value,Critical,Clinical Coding,Clinical Coding Steward,24,C000015,diagnosis_code,BADCODE,Diagnosis code is not in approved ICD-10 reference list,Open
+2026-06-13,claims,clinical_coding,C011,Procedure code must be valid CPT reference value,Critical,Clinical Coding,Clinical Coding Steward,24,C000020,procedure_code,ABCDE,Procedure code is not in approved CPT reference list,Open
+2026-06-13,claims,financial,C013,Billed amount must be positive,Critical,Financial,Revenue Cycle Steward,24,C000024,billed_amount,-120.0,Billed amount is zero or negative,Open
+2026-06-13,claims,financial,C015,Allowed amount cannot exceed billed amount,High,Financial,Revenue Cycle Steward,48,C000024,allowed_amount,1341.69,Allowed amount exceeds billed amount,Open
+2026-06-13,claims,financial,C017,Paid amount cannot exceed allowed amount,Critical,Financial,Revenue Cycle Steward,24,C000029,paid_amount,9999.0,Paid amount exceeds allowed amount,Open
+2026-06-13,claims,claims,C018,Claim status must be valid,Medium,Claims,Claims Data Steward,72,C000038,claim_status,CLOSED,Claim status outside approved values,Open
+2026-06-13,claims,claims,C019,Source system must be populated,Medium,Claims,Claims Data Steward,72,C000043,source_system,,Source system is blank,Open
+2026-06-13,claims,claims,C020,Source system must be approved,Medium,Claims,Claims Data Steward,72,C000043,source_system,,Source system outside approved values,Open
+2026-06-13,claims,referential,C021,Claim patient must have eligibility,High,Referential,Data Governance Analyst,48,C000006,patient_id,P88888,No eligibility row exists for the claim patient,Open
+2026-06-13,claims,referential,C022,Service date should fall inside at least one eligibility span,High,Referential,Data Governance Analyst,48,C000006,service_date,2026-08-12,Service date is outside member eligibility coverage windows,Open
+2026-06-13,claims,referential,C022,Service date should fall inside at least one eligibility span,High,Referential,Data Governance Analyst,48,C000050,service_date,2027-02-16,Service date is outside member eligibility coverage windows,Open

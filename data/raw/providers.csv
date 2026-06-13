@@ -1,0 +1,36 @@
+provider_id,npi,provider_name,specialty,state,active_flag
+PR0001,1818739736,Richardson Ltd,Cardiology,NM,Y
+PR0002,1643111853,Clark-Pacheco,Orthopedics,OH,N
+PR0003,1020912992,Frederick-Warren,Internal Medicine,KY,Y
+PR0004,12345,Mcmillan-Yang,Orthopedics,NC,Y
+PR0005,1062196678,"Peterson, Andersen and Boyd",Cardiology,VA,Y
+PR0006,1091969690,Bush PLC,Pediatrics,GA,Y
+PR0007,1091969690,"Walls, Alexander and Rodriguez",Radiology,WI,Y
+PR0008,1137859287,"Morgan, Brown and Castro",Pediatrics,WY,Y
+PR0009,1284602384,"Snyder, Roberts and Robinson",Radiology,MP,N
+PR0010,1227416584,"Foster, Johnson and Thompson",Astrology,SC,Y
+PR0011,1765523129,"Daniels, Gomez and Lewis",Orthopedics,FL,N
+PR0012,1721218382,"Weiss, Rodriguez and Harris",Orthopedics,WI,N
+PR0013,1965953266,Sanders Ltd,Radiology,LA,Maybe
+PR0014,1129927269,"Hodges, Marsh and Cox",Cardiology,VT,Y
+PR0015,1068747287,,Orthopedics,GA,Y
+PR0016,1631691672,Lynn and Sons,Radiology,AK,Y
+PR0017,1631832764,Anderson Ltd,Cardiology,ME,Y
+PR0018,1076228245,"Williams, Hicks and White",Internal Medicine,ND,Y
+PR0019,1072370545,Ramirez Group,Internal Medicine,MD,Y
+PR0020,1076082500,Turner-Clark,Radiology,IL,Y
+PR0021,1299012686,Bennett Group,Pediatrics,NV,Y
+PR0022,1578998028,Weeks-Patterson,Cardiology,OK,N
+PR0023,1260916298,Spencer-Lutz,Pediatrics,CO,N
+PR0024,1204451095,"Newman, Hughes and Newton",Internal Medicine,MT,Y
+PR0025,1707577342,Martin-Burke,Pediatrics,NV,Y
+PR0026,1454814084,Thompson-Carlson,Pediatrics,VT,N
+PR0027,1927537643,"Soto, Howard and Bradley",Internal Medicine,HI,Y
+PR0028,1065082363,"Adams, Reyes and Johnson",Pediatrics,RI,Y
+PR0029,1859629660,White LLC,Internal Medicine,SC,Y
+PR0030,1205718272,Wilson-Branch,Cardiology,WA,N
+PR0031,1150519597,Mcgee Ltd,Pediatrics,DE,Y
+PR0032,1299085574,Johnson-Collins,Pediatrics,CA,Y
+PR0033,1938972143,"Bauer, Walker and Moore",Internal Medicine,GU,N
+PR0034,1867607278,"Gregory, Cochran and Rodriguez",Radiology,AZ,Y
+PR0035,1054318806,Davis-Flores,Radiology,FM,Y

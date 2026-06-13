@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: stg_patients
+    description: Standardized patient demographics table.
+    columns:
+      - name: patient_id
+        tests: [not_null, unique]
+      - name: first_name
+        tests: [not_null]
+      - name: last_name
+        tests: [not_null]
+      - name: dob
+        tests: [not_null]
+      - name: gender
+        tests:
+          - accepted_values:
+              values: ['M', 'F']
+      - name: email
+        tests: [not_null]
+      - name: phone
+        tests: [not_null]
+      - name: state
+        tests: [not_null]
+      - name: zip_code
+        tests: [not_null]
+
+  - name: stg_providers
+    description: Standardized provider master table.
+    columns:
+      - name: provider_id
+        tests: [not_null, unique]
+      - name: npi
+        tests: [not_null, unique]
+      - name: provider_name
+        tests: [not_null]
+      - name: specialty
+        tests:
+          - accepted_values:
+              values: ['Internal Medicine', 'Cardiology', 'Orthopedics', 'Pediatrics', 'Radiology']
+      - name: active_flag
+        tests:
+          - accepted_values:
+              values: ['Y', 'N']
+      - name: state
+        tests: [not_null]
+
+  - name: stg_eligibility
+    description: Member eligibility coverage spans.
+    columns:
+      - name: eligibility_id
+        tests: [not_null, unique]
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_patients')
+              field: patient_id
+      - name: payer_id
+        tests: [not_null]
+      - name: plan_id
+        tests: [not_null]
+      - name: coverage_start
+        tests: [not_null]
+      - name: coverage_end
+        tests: [not_null]
+      - name: member_status
+        tests:
+          - accepted_values:
+              values: ['ACTIVE', 'TERMINATED']
+
+  - name: stg_claims
+    description: Standardized claims fact table.
+    columns:
+      - name: claim_id
+        tests: [not_null, unique]
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_patients')
+              field: patient_id
+      - name: provider_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_providers')
+              field: provider_id
+      - name: service_date
+        tests: [not_null]
+      - name: diagnosis_code
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['E119', 'I10', 'J45909', 'M545', 'N390', 'R079', 'K219', 'F419', 'E785', 'Z0000']
+      - name: procedure_code
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['99213', '99214', '83036', '80053', '93000', '71046', '36415', '81002', '90471', '90686']
+      - name: billed_amount
+        tests: [not_null]
+      - name: allowed_amount
+        tests: [not_null]
+      - name: paid_amount
+        tests: [not_null]
+      - name: claim_status
+        tests:
+          - accepted_values:
+              values: ['PAID', 'DENIED', 'PENDING']
+      - name: source_system
+        tests:
+          - accepted_values:
+              values: ['EPIC', 'CERNER', 'CLAIMS_X12']

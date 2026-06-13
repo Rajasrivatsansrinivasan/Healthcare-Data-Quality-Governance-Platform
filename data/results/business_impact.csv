@@ -1,0 +1,5 @@
+risk_area,open_issues,estimated_exposure,executive_note
+Claims adjudication,15,139000,"Payment, denial, and eligibility joins require remediation before downstream reporting."
+Clinical coding compliance,2,25000,Invalid ICD-10/CPT values can distort utilization reporting and audit readiness.
+Master data management,14,108000,"Patient and provider reference defects affect matching, attribution, and compliance reporting."
+Eligibility operations,4,35500,Coverage-date and member-status defects create claim verification risk.

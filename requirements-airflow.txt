@@ -1,0 +1,3 @@
+# Optional. Airflow is not required for the Streamlit demo.
+# On Windows, run Airflow through WSL2 or Docker. Local native Windows install is not supported by Apache Airflow.
+apache-airflow==2.9.3

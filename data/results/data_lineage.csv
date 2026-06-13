@@ -1,0 +1,7 @@
+step,layer,asset,control,owner
+1,Raw landing,"patients.csv, providers.csv, eligibility.csv, claims.csv",Synthetic source extracts with intentional defects,Source System Owner
+2,Local warehouse,data/warehouse/healthcare.duckdb,Free local substitute for Snowflake tables,Data Engineering
+3,dbt staging,"stg_patients, stg_providers, stg_eligibility, stg_claims",Schema tests and SQL assertions,Analytics Engineering
+4,Great Expectations,Validation suites,"Completeness, uniqueness, type, and domain checks",Data Quality Engineering
+5,Governance outputs,"failed_records, rule_catalog, steward_workflow, SLA issue queue","Steward routing, severity model, SLA policy",Data Governance
+6,Executive dashboard,Streamlit command center,"Trend monitoring, scorecards, issue drill-down",Governance Council

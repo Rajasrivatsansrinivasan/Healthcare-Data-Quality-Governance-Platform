@@ -1,0 +1,14 @@
+table,expectation,column,success
+patients,not_null,patient_id,True
+patients,unique,patient_id,False
+providers,not_null,provider_id,True
+providers,unique,provider_id,True
+eligibility,not_null,eligibility_id,True
+eligibility,not_null,patient_id,True
+eligibility,not_null,payer_id,False
+eligibility,not_null,plan_id,True
+eligibility,unique,eligibility_id,True
+claims,not_null,claim_id,True
+claims,not_null,patient_id,True
+claims,not_null,provider_id,True
+claims,unique,claim_id,False

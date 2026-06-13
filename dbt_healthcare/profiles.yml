@@ -1,0 +1,7 @@
+healthcare_dq_governance:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data/warehouse/healthcare.duckdb'
+      schema: main

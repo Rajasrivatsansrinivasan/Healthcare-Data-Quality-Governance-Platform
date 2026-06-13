@@ -1,0 +1,8 @@
+domain,domain_owner,rules_executed,failed_rules,failed_records,critical_failures,domain_quality_score,certification_status
+claims,Claims Data Steward,12,5,6,3,58.33,Blocked
+clinical_coding,Clinical Coding Steward,4,2,2,2,50.0,Blocked
+eligibility,Eligibility Operations Steward,9,4,4,2,55.56,Blocked
+financial,Revenue Cycle Steward,7,3,3,2,57.14,Blocked
+patient,Patient Master Data Steward,12,7,8,3,41.67,Blocked
+provider,Provider Data Steward,9,5,6,3,44.44,Blocked
+referential,Data Governance Analyst,4,4,6,3,0.0,Blocked

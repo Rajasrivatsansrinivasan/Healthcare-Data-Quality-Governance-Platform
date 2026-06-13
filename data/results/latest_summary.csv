@@ -1,0 +1,2 @@
+run_date,total_rules,failed_rules,passed_rules,failed_records,quality_score,critical_failures,high_failures,medium_failures,low_failures,great_expectations_checks_executed,great_expectations_failed_checks
+2026-06-13,57,30,27,35,47.37,18,7,10,0,13,3

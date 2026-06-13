@@ -1,0 +1,58 @@
+rule_id,table,domain,rule_name,severity
+P001,patients,patient,Patient ID must be populated,Critical
+P002,patients,patient,Patient ID must be unique,Critical
+P003,patients,patient,First name must be populated,High
+P004,patients,patient,Last name must be populated,High
+P005,patients,patient,Date of birth must be a valid date,High
+P006,patients,patient,Date of birth cannot be in the future,Critical
+P007,patients,patient,Gender must be M or F,Medium
+P008,patients,patient,Email must follow email format,Medium
+P009,patients,patient,Phone must contain 10 digits,Medium
+P010,patients,patient,ZIP code must contain 5 digits,Medium
+P011,patients,patient,State must contain 2 letters,Low
+P012,patients,patient,Created date must not be future dated,Low
+PR001,providers,provider,Provider ID must be populated,Critical
+PR002,providers,provider,Provider ID must be unique,Critical
+PR003,providers,provider,NPI must be populated,Critical
+PR004,providers,provider,NPI must be 10 digits,Critical
+PR005,providers,provider,NPI must be unique,Critical
+PR006,providers,provider,Provider name must be populated,High
+PR007,providers,provider,Specialty must be approved,Medium
+PR008,providers,provider,Provider active flag must be Y or N,Medium
+PR009,providers,provider,Provider state must contain 2 letters,Low
+E001,eligibility,eligibility,Eligibility ID must be populated,Critical
+E002,eligibility,eligibility,Eligibility ID must be unique,Critical
+E003,eligibility,eligibility,Eligibility patient must exist,Critical
+E004,eligibility,eligibility,Payer ID must be populated,High
+E005,eligibility,eligibility,Plan ID must be populated,Medium
+E006,eligibility,eligibility,Coverage start must be valid,High
+E007,eligibility,eligibility,Coverage end must be valid,High
+E008,eligibility,eligibility,Coverage end must be after coverage start,Critical
+E009,eligibility,eligibility,Member status must be valid,Medium
+C001,claims,claims,Claim ID must be populated,Critical
+C002,claims,claims,Claim ID must be unique,Critical
+C003,claims,referential,Claim patient must exist,Critical
+C004,claims,referential,Claim provider must exist,Critical
+C005,claims,claims,Service date must be valid,High
+C006,claims,claims,Paid date must be valid,High
+C007,claims,claims,Paid date cannot be before service date,Critical
+C008,claims,clinical_coding,Diagnosis code must be populated,High
+C009,claims,clinical_coding,Diagnosis code must be valid ICD-10 reference value,Critical
+C010,claims,clinical_coding,Procedure code must be populated,High
+C011,claims,clinical_coding,Procedure code must be valid CPT reference value,Critical
+C012,claims,financial,Billed amount must be numeric,High
+C013,claims,financial,Billed amount must be positive,Critical
+C014,claims,financial,Allowed amount must be numeric,High
+C015,claims,financial,Allowed amount cannot exceed billed amount,High
+C016,claims,financial,Paid amount must be numeric,High
+C017,claims,financial,Paid amount cannot exceed allowed amount,Critical
+C018,claims,claims,Claim status must be valid,Medium
+C019,claims,claims,Source system must be populated,Medium
+C020,claims,claims,Source system must be approved,Medium
+C021,claims,referential,Claim patient must have eligibility,High
+C022,claims,referential,Service date should fall inside at least one eligibility span,High
+C023,claims,financial,Denied claims should not have paid amount greater than zero,Medium
+C024,claims,claims,Pending claims should not have paid date,Low
+C025,claims,claims,Claim ID should follow C000000 format,Low
+C026,claims,claims,Patient ID should follow P00000 format,Low
+C027,claims,claims,Provider ID should follow PR0000 format,Low

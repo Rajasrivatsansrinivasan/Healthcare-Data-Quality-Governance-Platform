@@ -1,0 +1,14 @@
+name: healthcare_dq_governance
+version: '1.0.0'
+config-version: 2
+profile: healthcare_dq_governance
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  healthcare_dq_governance:
+    staging:
+      +materialized: table
+    marts:
+      +materialized: table

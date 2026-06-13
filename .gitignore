@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+logs/
+dbt_healthcare/target/
+dbt_healthcare/dbt_packages/
